@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeyCraft — Build Your Keyboard</title>
+<meta name="description" content="Build a custom mechanical keyboard: pick a layout, switches and keycaps, and hear the sound before it ships.">
+<meta name="theme-color" content="#15141a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='5' fill='%23c9a15c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme-init.js"></script>
+<script src="file-warning.js"></script>
+
+<!-- The CSS hides content until an animation reveals it. Without JavaScript nothing would reveal it, so show it. -->
+<noscript><style>.reveal, .section-head, .hero h1, .hero p, .hero-actions { opacity: 1 !important; }</style></noscript>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href="index.html"><span class="logo-key"></span>KeyCraft</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#build">Build Your Own</a>
+      <a href="#shop">Shop</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#guides">Guides</a>
+      <a href="#community">Community</a>
+    </div>
+    <div class="nav-actions">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" class="theme-btn" data-theme-choice="violet" aria-pressed="true" aria-label="Violet theme"></button>
+        <button type="button" class="theme-btn" data-theme-choice="aqua" aria-pressed="false" aria-label="Aqua theme"></button>
+      </div>
+      <button type="button" class="cart-btn" id="cartBtn" aria-haspopup="dialog">Cart <span class="cart-count" id="cartCount" hidden>0</span></button>
+      <a href="#build" class="nav-cta hide-sm">Start Building</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Built to order</span>
+    <h1 id="heroTitle">Type on something <span class="grad-text">you built yourself</span>.</h1>
+    <p id="heroText">Pick a case, choose your switches, cap it off — and hear exactly what you're getting before it ships. No two builds sound the same.</p>
+    <div class="hero-actions" id="heroActions">
+      <a class="btn-primary" href="#build">Start your build</a>
+      <a class="btn-secondary" href="#boards">Browse prebuilts</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img class="hero-photo" id="heroPhoto" src="images/rainy75.jpg" alt="Rainy75, a 75% mechanical keyboard in lavender and white">
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Shop by part</h2>
+      <p>Everything you need, sold separately or together.</p>
+    </div>
+    <div class="categories">
+      <a class="category category-has-photo reveal" href="#boards" aria-label="Browse prebuilt keyboards">
+        <img id="prebuiltThumb" class="category-photo" src="images/rainy75.jpg" alt="Rainy75, one of our prebuilt keyboards" loading="lazy">
+        <div class="category-body">
+          <span class="count" id="countBoards">142 boards</span>
+          <h3>Prebuilt Keyboards</h3>
+          <span class="desc">Ready to type, out of the box</span>
+        </div>
+      </a>
+      <a class="category category-has-photo reveal" href="#switches" aria-label="Browse switches">
+        <img class="category-photo" src="images/switches/akko-rosewood.jpg" alt="Akko Rosewood switches" loading="lazy">
+        <div class="category-body">
+          <span class="count" id="countSwitches">4 switch types</span>
+          <h3>Switches</h3>
+          <span class="desc">Linear and tactile, factory lubed</span>
+        </div>
+      </a>
+      <a class="category category-has-photo reveal" href="#keycaps" aria-label="Browse keycaps">
+        <img class="category-photo" src="images/keycaps/hina-blue.jpg" alt="A keycap set on a keyboard" loading="lazy">
+        <div class="category-body">
+          <span class="count" id="countKeycaps">7 keycap sets</span>
+          <h3>Keycaps</h3>
+          <span class="desc">PBT sets in many themes</span>
+        </div>
+      </a>
+      <a class="category category-has-photo reveal" href="#accessories" aria-label="Browse accessories">
+        <img class="category-photo" src="images/accessories/sakura-cloud-deskmat.jpg" alt="A desk mat with a keyboard on it" loading="lazy">
+        <div class="category-body">
+          <span class="count" id="countAccessories">8 items</span>
+          <h3>Accessories</h3>
+          <span class="desc">Desk mats, mouse pads and gaming mouse</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Build your own</h2>
+      <p>Every choice updates your price and your board, live.</p>
+    </div>
+
+    <div class="configurator reveal">
+      <div>
+        <div class="config-step">
+          <span class="label" id="lbl-layout">01 / LAYOUT</span>
+          <div class="option-row" data-group="layout" role="group" aria-labelledby="lbl-layout">
+            <button type="button" class="option" data-price="119" data-label="60%">60%</button>
+            <button type="button" class="option selected" data-price="139" data-label="75%">75%</button>
+            <button type="button" class="option" data-price="149" data-label="TKL">TKL</button>
+            <button type="button" class="option" data-price="169" data-label="Full-size">Full-size</button>
+          </div>
+        </div>
+
+        <div class="config-step">
+          <span class="label" id="lbl-switch">02 / SWITCHES</span>
+          <div class="option-row" data-group="switch" role="group" aria-labelledby="lbl-switch">
+            <button type="button" class="option selected" data-price="18" data-label="Linear — Red" data-sound="linear"><span class="switch-dot dot-linear"></span>Linear — Red</button>
+            <button type="button" class="option" data-price="20" data-label="Tactile — Brown" data-sound="tactile"><span class="switch-dot dot-tactile"></span>Tactile — Brown</button>
+            <button type="button" class="option" data-price="22" data-label="Clicky — Blue" data-sound="clicky"><span class="switch-dot dot-clicky"></span>Clicky — Blue</button>
+          </div>
+        </div>
+
+        <div class="config-step">
+          <span class="label" id="lbl-caps">03 / KEYCAPS</span>
+          <div class="option-row" data-group="caps" role="group" aria-labelledby="lbl-caps">
+            <button type="button" class="option selected" data-price="45" data-label="PBT Cherry Profile">PBT Cherry Profile</button>
+            <button type="button" class="option" data-price="65" data-label="PBT SA Profile">PBT SA Profile</button>
+            <button type="button" class="option" data-price="38" data-label="ABS OEM Profile">ABS OEM Profile</button>
+          </div>
+        </div>
+
+        <div class="config-step">
+          <span class="label" id="lbl-conn">04 / CONNECTIVITY</span>
+          <div class="option-row" data-group="conn" role="group" aria-labelledby="lbl-conn">
+            <button type="button" class="option selected" data-price="0" data-label="Wired">Wired</button>
+            <button type="button" class="option" data-price="25" data-label="Wireless">Wireless</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-summary">
+        <h3>YOUR BUILD</h3>
+        <div class="summary-line"><span>Layout</span><span class="val" id="sum-layout">75%</span></div>
+        <div class="summary-line"><span>Switches</span><span class="val" id="sum-switch">Linear — Red</span></div>
+        <div class="summary-line"><span>Keycaps</span><span class="val" id="sum-caps">PBT Cherry Profile</span></div>
+        <div class="summary-line"><span>Connectivity</span><span class="val" id="sum-conn">Wired</span></div>
+        <div class="summary-total"><span>Total</span><span class="price" id="sum-total" aria-live="polite">$202</span></div>
+        <button type="button" class="btn-secondary btn-block" id="hearBuild">▸ Hear this switch</button>
+        <button type="button" class="btn-primary btn-block" id="addBuild">Add to cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="boards">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Prebuilt keyboards</h2>
+      <p>Click a keyboard to see its photo, details and specs. Hear each one before you decide.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter by switch type">
+      <button type="button" class="chip selected" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="linear" aria-pressed="false"><span class="switch-dot dot-linear"></span>Linear</button>
+      <button type="button" class="chip" data-filter="tactile" aria-pressed="false"><span class="switch-dot dot-tactile"></span>Tactile</button>
+      <button type="button" class="chip" data-filter="clicky" aria-pressed="false"><span class="switch-dot dot-clicky"></span>Clicky</button>
+    </div>
+    <div class="sample-notice" id="sampleNotice" hidden></div>
+    <div class="products" id="productsGrid" aria-live="polite">
+      <div class="empty-state">Loading keyboards…</div>
+    </div>
+  </div>
+</section>
+
+<section id="switches" class="part-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Switches</h2>
+      <p>Smooth linear or bumpy tactile - click one for its specs, and hear the sound before you choose.</p>
+    </div>
+    <div class="filters reveal" id="switchesFilters" role="group" aria-label="Filter switches by type"></div>
+    <div class="products" id="switchesGrid"></div>
+  </div>
+</section>
+
+<section id="keycaps" class="part-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Keycaps</h2>
+      <p>Give any keyboard a new look. Click a set to see its size, material and profile.</p>
+    </div>
+    <div class="filters reveal" id="keycapsFilters" role="group" aria-label="Keycap filters" hidden></div>
+    <div class="products" id="keycapsGrid"></div>
+  </div>
+</section>
+
+<section id="accessories" class="part-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Accessories</h2>
+      <p>Desk mats, mouse pads and gaming mouse to finish your setup.</p>
+    </div>
+    <div class="filters reveal" id="accessoriesFilters" role="group" aria-label="Filter accessories"></div>
+    <div class="products" id="accessoriesGrid"></div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Price calculator</h2>
+      <p>Pick a keyboard, how many you want, and any extras to see your total.</p>
+    </div>
+
+    <div class="calc reveal">
+      <div class="calc-inputs">
+        <div class="field">
+          <label for="calcBoard">KEYBOARD</label>
+          <select id="calcBoard"><option>Loading…</option></select>
+        </div>
+
+        <div class="field">
+          <label for="calcQty">QUANTITY</label>
+          <div class="qty calc-qty">
+            <button type="button" class="qty-btn" id="calcQtyDec" aria-label="Decrease quantity">−</button>
+            <input type="number" id="calcQty" min="1" max="99" value="1" inputmode="numeric">
+            <button type="button" class="qty-btn" id="calcQtyInc" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <fieldset class="calc-group">
+          <legend>EXTRAS (per keyboard)</legend>
+          <div id="calcAddons"></div>
+        </fieldset>
+
+        <fieldset class="calc-group">
+          <legend>SHIPPING</legend>
+          <div id="calcShipping"></div>
+        </fieldset>
+      </div>
+
+      <div class="calc-summary">
+        <img id="calcPhoto" class="calc-photo" alt="" hidden>
+        <h3 id="calcName">YOUR ESTIMATE</h3>
+        <div id="calcLines" aria-live="polite"></div>
+        <div class="summary-total"><span>Total</span><span class="price" id="calcTotal">$0</span></div>
+        <button type="button" class="btn-primary btn-block" id="calcAdd" disabled>Add to cart</button>
+        <p class="calc-note">Estimate only. Prices are in US dollars.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Guides</h2>
+      <p>Learn the parts before you buy them.</p>
+    </div>
+    <div class="guides">
+      <div class="guide reveal"><span class="tag mono">GETTING STARTED</span><h3>A beginner's guide to mechanical keyboards</h3><p>What switches, stabilizers, and layouts actually mean — before you spend a cent.</p></div>
+      <div class="guide reveal"><span class="tag mono">SWITCHES</span><h3>Linear vs. tactile vs. clicky</h3><p>The difference is in the feel and the sound. Here's how to tell them apart.</p></div>
+      <div class="guide reveal"><span class="tag mono">MAINTENANCE</span><h3>Lubing switches without ruining them</h3><p>A slower, quieter board in about twenty minutes of careful work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="community" class="last-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>From the community</h2>
+      <p>Builds shared by people who bought the parts here.</p>
+    </div>
+    <div class="categories">
+      <div class="category reveal"><h3>@marlowe.types</h3><span class="desc">Foundry TKL, tactile brown, SA profile</span></div>
+      <div class="category reveal"><h3>@denise.kb</h3><span class="desc">Ridgeline 65, linear red, cherry profile</span></div>
+      <div class="category reveal"><h3>@0xkeys</h3><span class="desc">Custom 60%, clicky blue, OEM profile</span></div>
+      <div class="category reveal"><h3>@parts.and.labor</h3><span class="desc">Atlas full-size, tactile brown</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 KeyCraft</span>
+    <div class="footer-links">
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Shopping cart drawer (opened with the Cart button) -->
+<dialog id="cartDialog" class="cart-dialog" aria-labelledby="cartTitle">
+  <div class="cart-panel">
+    <div class="cart-head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button type="button" class="icon-btn" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <p class="cart-empty" id="cartEmpty">Your cart is empty.</p>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><span class="price" id="cartTotal">$0</span></div>
+      <button type="button" class="btn-primary btn-block" id="checkoutBtn">Checkout</button>
+      <p class="cart-note" id="cartNote" role="status"></p>
+      <button type="button" class="link-btn" id="cartClear">Clear cart</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Keyboard details popup (opened by clicking a keyboard) -->
+<dialog id="productDialog" class="product-dialog" aria-labelledby="pdTitle">
+  <div class="pd-panel" id="pdPanel"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- GSAP: scroll-triggered reveal animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

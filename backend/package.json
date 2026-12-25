@@ -1,0 +1,22 @@
+{
+  "name": "keycraft-backend",
+  "version": "1.3.0",
+  "description": "KeyCraft keyboard store - Express API + static frontend server",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "db:seed": "node scripts/seed-mysql.js",
+    "doctor": "node scripts/doctor.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "multer": "^2.0.0",
+    "mysql2": "^3.11.0"
+  }
+}

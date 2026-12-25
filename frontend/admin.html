@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>KeyCraft — Manage Keyboards</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='5' fill='%23c9a15c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme-init.js"></script>
+<script src="file-warning.js"></script>
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href="index.html"><span class="logo-key"></span>KeyCraft</a>
+    <div class="nav-links">
+      <a href="index.html">Store</a>
+    </div>
+    <div class="nav-actions">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" class="theme-btn" data-theme-choice="violet" aria-pressed="true" aria-label="Violet theme"></button>
+        <button type="button" class="theme-btn" data-theme-choice="aqua" aria-pressed="false" aria-label="Aqua theme"></button>
+      </div>
+      <a href="index.html" class="nav-cta">Back to store</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="admin-shell">
+  <h1 id="formTitle">Add a keyboard</h1>
+  <p>Changes appear on the storefront immediately after saving.</p>
+
+  <form class="admin-form" id="productForm">
+    <div class="field">
+      <label for="name">MODEL NAME</label>
+      <input type="text" id="name" name="name" placeholder="e.g. Vortex 87" maxlength="80" required>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="layout">LAYOUT</label>
+        <select id="layout" name="layout" required>
+          <option value="40%">40%</option>
+          <option value="60%">60%</option>
+          <option value="65%">65%</option>
+          <option value="75%" selected>75%</option>
+          <option value="96%">96%</option>
+          <option value="TKL">TKL</option>
+          <option value="Full">Full-size</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="price">PRICE (USD)</label>
+        <input type="number" id="price" name="price" min="0" max="100000" step="0.01" placeholder="199" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="switchType">SWITCH TYPE</label>
+        <select id="switchType" name="switchType" required>
+          <option value="linear">Linear</option>
+          <option value="tactile">Tactile</option>
+          <option value="clicky">Clicky</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="switchLabel">SWITCH LABEL</label>
+        <input type="text" id="switchLabel" name="switchLabel" placeholder="e.g. Linear — Red" maxlength="60" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="description">SHORT DESCRIPTION (optional, up to 300 characters)</label>
+      <textarea id="description" name="description" rows="3" maxlength="300" placeholder="One or two sentences shown on the keyboard's card"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="specs">SPECIFICATIONS (optional - one per line, like "Layout: 75%")</label>
+      <textarea id="specs" name="specs" rows="6" placeholder="Layout: 75%&#10;Mount: Gasket&#10;Connection: USB-C, Bluetooth"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="image" id="photoLabel">PHOTO (jpg, png, webp, gif — optional)</label>
+      <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+      <img id="photoPreview" class="photo-preview" alt="Preview of the selected photo" hidden>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" id="submitBtn">Add keyboard</button>
+      <button type="button" class="btn-secondary" id="cancelEdit" hidden>Cancel</button>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </div>
+  </form>
+
+  <h2 class="admin-subhead">Current keyboards</h2>
+  <div id="productList"></div>
+</main>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
